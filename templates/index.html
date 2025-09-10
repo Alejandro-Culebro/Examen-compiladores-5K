@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Analizador Léxico</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; color: #333; }
+        h1, h2 { color: #2c3e50; }
+        textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        input[type="submit"] { background-color: #27ae60; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        input[type="submit"]:hover { background-color: #229954; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; box-shadow: 0 2px 3px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background-color: #34495e; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        td:first-child { text-align: left; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Analizador Léxico</h1>
+    <form method="POST">
+        <textarea name="codigo" rows="8" placeholder="Escribe tu código aquí.">{{ codigo }}</textarea><br><br>
+        <input type="submit" value="Analizar">
+    </form>
+    
+    {% if resultado %}
+    <h2>Resultado del Análisis:</h2>
+    <table>
+        <tr>
+            <th>Lexema</th>
+            <th>PR</th>
+            <th>ID</th>
+            <th>Simb</th>
+            <th>Num</th>
+        </tr>
+        {% for token in resultado %}
+        <tr>
+            <td>{{ token.lexema }}</td>
+            <td>{% if token.tipo == 'PALABRA_RESERVADA' %}X{% endif %}</td>
+            <td>{% if token.tipo == 'IDENTIFICADOR' %}X{% endif %}</td>
+            <td>{% if token.tipo == 'SIMBOLO' %}X{% endif %}</td>
+            <td>{% if token.tipo == 'NUMERO' %}X{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Resumen de Tokens:</h2>
+    <table>
+        <tr>
+            <th>Palabra Reservada (PR)</th>
+            <th>Identificador (ID)</th>
+            <th>Símbolo (Simb)</th>
+            <th>Número (Num)</th>
+            <th>Total</th>
+        </tr>
+        <tr>
+            <td>{{ resumen.PR }}</td>
+            <td>{{ resumen.ID }}</td>
+            <td>{{ resumen.Simb }}</td>
+            <td>{{ resumen.Num }}</td>
+            <td>{{ resumen.Total }}</td>
+        </tr>
+    </table>
+    {% endif %}
+</body>
+</html>
